@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.code-workspace
+
+# No publicar datos sensibles
+*.env
+secrets/
+
+# Archivos internos de Irratio (no públicos)
+irratio_identidad.html
+irratio_presentacion.html
+
+# Documentos de sesión y metodología — NUNCA se commitean
+CLAUDE.md
+ROADMAP.md
+docs-privados/
+MELIOR_DESCRIPCION.md
+
+# Claude Code
+.claude/

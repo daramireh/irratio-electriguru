@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="irratio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melior · AI Energy Advisor — by irratio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-irratio.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+<!-- ====================================================================
+     ZONA COVER · Landing + Wizard (fullscreen, sin sidebar)
+     ==================================================================== -->
+<div id="zone-cover">
+
+  <!-- ── LANDING ──────────────────────────────────────────────────────── -->
+  <div id="screen-landing" class="cover-screen">
+    <div class="landing-body">
+
+      <!-- Mark badge -->
+      <div class="hero-mark">
+        <span class="logo"><span class="i"><span class="dotless">ı</span></span></span>
+      </div>
+
+      <!-- Nombre + descriptor -->
+      <div class="hero-wordmark">Melior</div>
+      <div class="hero-product">AI Energy Advisor</div>
+
+      <div class="landing-divider"></div>
+
+      <!-- Headline -->
+      <h1 class="landing-h">
+        Tu factura solo dice cuánto debes.<br>
+        <em>Melior te dice por qué.</em>
+      </h1>
+      <p class="landing-sub">
+        Analiza tu factura y descubre qué está aumentando tu consumo, cuánto podrías ahorrar y qué cambios tienen mayor impacto.
+      </p>
+
+      <!-- CTAs -->
+      <div class="landing-actions">
+        <button class="btn btn--loud" style="padding:13px 28px;font-size:16px" id="btn-empezar">
+          Analizar mi factura
+        </button>
+        <button class="btn btn--ghost" id="btn-ver-demo">Ver un análisis de ejemplo →</button>
+      </div>
+
+      <!-- Pills -->
+      <div class="landing-pills">
+        <span class="landing-pill">Sin instalación</span>
+        <span class="landing-pill">2 minutos</span>
+        <span class="landing-pill">Datos seguros</span>
+      </div>
+
+    </div><!-- /landing-body -->
+
+    <!-- Venn decorativo (esquina inferior derecha) -->
+    <svg style="position:fixed;bottom:60px;right:40px;opacity:.07;pointer-events:none" width="220" height="170" viewBox="0 0 320 250" fill="none" aria-hidden="true">
+      <circle cx="125" cy="120" r="86" stroke="#5B4BFF" stroke-width="1.4"/>
+      <circle cx="205" cy="120" r="86" stroke="#5B4BFF" stroke-width="1.4"/>
+      <path d="M165 43.5 A86 86 0 0 1 165 196.5 A86 86 0 0 1 165 43.5 Z" fill="#5B4BFF" fill-opacity="0.5"/>
+      <circle cx="165" cy="120" r="5" fill="#7A6BFF"/>
+    </svg>
+  </div><!-- /screen-landing -->
+
+  <!-- ── PASO 1 · Formulario del hogar ────────────────────────────────── -->
+  <div id="screen-paso1" class="cover-screen hidden">
+    <div class="wizard-head">
+      <span class="wiz-logo"><span class="logo"><span class="i"><span class="dotless">ı</span></span>rratio</span></span>
+      <div class="wiz-progress">
+        <div class="wiz-step-label">Paso 1 de 3 · Tu hogar</div>
+        <div class="wiz-dots">
+          <span class="wiz-dot on" id="wdot-1a"></span>
+          <span class="wiz-dot" id="wdot-1b"></span>
+          <span class="wiz-dot" id="wdot-1c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-body">
+      <div class="eyebrow">Cuéntanos sobre tu hogar</div>
+      <h1 class="page-h" style="font-size:28px;margin-bottom:6px">Configura tu <span class="it">perfil de consumo</span>.</h1>
+      <p class="page-lead" style="margin-bottom:28px">Cuantos más datos, más preciso el diagnóstico y las recomendaciones.</p>
+
+      <form id="form-registro">
+
+        <!-- Datos básicos -->
+        <div class="form-sec">
+          <div class="form-sec-h">Datos básicos</div>
+          <div class="stack" style="gap:16px">
+            <div class="field">
+              <label for="reg-nombre">Tu nombre</label>
+              <input id="reg-nombre" class="input" type="text" placeholder="Carlos M." maxlength="40" style="max-width:300px">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Tipo de vivienda</label>
+                <div class="toggle-group">
+                  <button type="button" data-tg="viv" data-val="casa" class="on">Casa</button>
+                  <button type="button" data-tg="viv" data-val="apartamento">Apartamento</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Tenencia</label>
+                <div class="toggle-group">
+                  <button type="button" data-tg="ten" data-val="propia" class="on">Propia</button>
+                  <button type="button" data-tg="ten" data-val="arriendo">Arriendo</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="reg-estrato">Estrato</label>
+                <select id="reg-estrato" class="input">
+                  <option value="1">Estrato 1</option>
+                  <option value="2">Estrato 2</option>
+                  <option value="3">Estrato 3</option>
+                  <option value="4" selected>Estrato 4</option>
+                  <option value="5">Estrato 5</option>
+                  <option value="6">Estrato 6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Personas en el hogar</label>
+                <div class="counter-row" style="margin-top:4px">
+                  <button type="button" class="counter-btn" data-counter="personas" data-dir="-1">−</button>
+                  <span class="counter-val" id="cnt-personas">3</span>
+                  <button type="button" class="counter-btn" data-counter="personas" data-dir="1">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Consumo actual</label>
+              <div class="toggle-group" style="margin-bottom:8px;max-width:340px">
+                <button type="button" data-tg="uni" data-val="kwh" class="on">kWh/mes</button>
+                <button type="button" data-tg="uni" data-val="cop">Valor factura (COP)</button>
+              </div>
+              <input id="reg-consumo" class="input" type="number" min="1" placeholder="310" style="max-width:180px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Iluminación -->
+        <div class="form-sec">
+          <div class="form-sec-h">Iluminación</div>
+          <div class="form-sec-lead">Las bombillas incandescentes consumen 8× más para producir la misma luz que una LED.</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Incandescentes (60 W)</label>
+              <div class="counter-row" style="margin-top:4px">
+                <button type="button" class="counter-btn" data-counter="luces-incand" data-dir="-1">−</button>
+                <span class="counter-val" id="cnt-incand">2</span>
+                <button type="button" class="counter-btn" data-counter="luces-incand" data-dir="1">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>LED (7 W)</label>
+              <div class="counter-row" style="margin-top:4px">
+                <button type="button" class="counter-btn" data-counter="luces-led" data-dir="-1">−</button>
+                <span class="counter-val" id="cnt-led">8</span>
+                <button type="button" class="counter-btn" data-counter="luces-led" data-dir="1">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Fluorescentes / tubo</label>
+              <div class="counter-row" style="margin-top:4px">
+                <button type="button" class="counter-btn" data-counter="luces-fluor" data-dir="-1">−</button>
+                <span class="counter-val" id="cnt-fluor">0</span>
+                <button type="button" class="counter-btn" data-counter="luces-fluor" data-dir="1">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Halógenas</label>
+              <div class="counter-row" style="margin-top:4px">
+                <button type="button" class="counter-btn" data-counter="luces-halogena" data-dir="-1">−</button>
+                <span class="counter-val" id="cnt-halogena">0</span>
+                <button type="button" class="counter-btn" data-counter="luces-halogena" data-dir="1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ventilación -->
+        <div class="form-sec">
+          <div class="form-sec-h">Ventilación y climatización</div>
+          <div class="stack" style="gap:18px">
+            <div class="field">
+              <label>Tipo principal de ventilación</label>
+              <div class="toggle-group">
+                <button type="button" data-tg="vent" data-val="abanico">Abanico de techo</button>
+                <button type="button" data-tg="vent" data-val="ac" class="on">Aire acondicionado</button>
+                <button type="button" data-tg="vent" data-val="ambos">Ambos</button>
+                <button type="button" data-tg="vent" data-val="ninguno">Ninguno</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Horas de uso por día — <span class="range-val" id="lbl-horas-vent">5 h</span></label>
+              <input type="range" id="reg-horas-vent" min="0" max="18" value="5" step="1" class="range-input">
+            </div>
+            <div id="field-antiguedad-ac" class="field">
+              <label for="reg-antiguedad-ac">Antigüedad del AC <span style="color:var(--text-3)">(años)</span></label>
+              <input id="reg-antiguedad-ac" class="input" type="number" min="0" max="30" value="5" style="max-width:120px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Electrodomésticos -->
+        <div class="form-sec">
+          <div class="form-sec-h">Electrodomésticos</div>
+          <div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Nevera</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-nevera" data-val="si" class="on">Sí</button>
+                  <button type="button" data-tg="eq-nevera" data-val="no">No</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Calentador de agua</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-calentador" data-val="si" class="on">Sí</button>
+                  <button type="button" data-tg="eq-calentador" data-val="no">No</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Lavadora</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-lavadora" data-val="si" class="on">Sí</button>
+                  <button type="button" data-tg="eq-lavadora" data-val="no">No</button>
+                </div>
+              </div>
+              <div id="sub-lavadora" class="sub-equip mt-8">
+                <div class="grid-2" style="gap:14px">
+                  <div class="field">
+                    <label>Tipo de carga</label>
+                    <div class="toggle-group">
+                      <button type="button" data-tg="lav-tipo" data-val="superior" class="on">Superior</button>
+                      <button type="button" data-tg="lav-tipo" data-val="frontal">Frontal</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Ciclos por semana</label>
+                    <div class="counter-row" style="margin-top:4px">
+                      <button type="button" class="counter-btn" data-counter="ciclos-lav" data-dir="-1">−</button>
+                      <span class="counter-val" id="cnt-ciclos-lav">3</span>
+                      <button type="button" class="counter-btn" data-counter="ciclos-lav" data-dir="1">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Televisor</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-tv" data-val="si" class="on">Sí</button>
+                  <button type="button" data-tg="eq-tv" data-val="no">No</button>
+                </div>
+              </div>
+              <div id="sub-tv" class="sub-equip mt-8">
+                <div class="field">
+                  <label>Horas por día — <span class="range-val" id="lbl-horas-tv">4 h</span></label>
+                  <input type="range" id="reg-horas-tv" min="0" max="14" value="4" step="1" class="range-input">
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Plancha</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-plancha" data-val="si">Sí</button>
+                  <button type="button" data-tg="eq-plancha" data-val="no" class="on">No</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row" style="border-bottom:1px solid var(--line-soft)">
+              <div class="equip-tog">
+                <span class="equip-name">Air fryer</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-airfryer" data-val="si">Sí</button>
+                  <button type="button" data-tg="eq-airfryer" data-val="no" class="on">No</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-row">
+              <div class="equip-tog">
+                <span class="equip-name">Arrocera</span>
+                <div class="toggle-group compact">
+                  <button type="button" data-tg="eq-arrocera" data-val="si">Sí</button>
+                  <button type="button" data-tg="eq-arrocera" data-val="no" class="on">No</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Paneles (condicional) -->
+        <div id="panel-wrap" class="form-sec hidden">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-2);font-weight:500">
+            <input type="checkbox" id="reg-paneles" style="width:16px;height:16px;accent-color:var(--accent)">
+            Ya tengo paneles solares instalados
+          </label>
+        </div>
+
+        <div class="row" style="padding-top:24px;border-top:1px solid var(--line);margin-top:8px">
+          <button type="submit" class="btn btn--loud">Ver mi diagnóstico →</button>
+        </div>
+
+      </form>
+    </div><!-- /wizard-body -->
+  </div><!-- /screen-paso1 -->
+
+  <!-- ── DIAGNÓSTICO INICIAL · Pipeline animado ─────────────────────── -->
+  <div id="screen-diagnostico" class="cover-screen hidden">
+    <div class="wizard-head">
+      <span class="wiz-logo"><span class="logo"><span class="i"><span class="dotless">ı</span></span>rratio</span></span>
+      <div class="wiz-progress">
+        <div class="wiz-step-label">Paso 2 de 3 · Diagnóstico</div>
+        <div class="wiz-dots">
+          <span class="wiz-dot done"></span>
+          <span class="wiz-dot on"></span>
+          <span class="wiz-dot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="wizard-body">
+      <div class="eyebrow">Diagnóstico inicial · 7 agentes</div>
+      <h1 class="page-h" style="font-size:28px;margin-bottom:6px">Leyendo <span class="it">tu hogar</span>…</h1>
+      <p class="page-lead" style="margin-bottom:28px">El motor detecta el patrón de consumo dominante y genera recomendaciones personalizadas.</p>
+      <div id="pipeline-container">
+        <!-- Renderizado por JS -->
+      </div>
+    </div>
+  </div><!-- /screen-diagnostico -->
+
+  <!-- ── PASO 2 · Meta y alertas ───────────────────────────────────── -->
+  <div id="screen-paso2" class="cover-screen hidden">
+    <div class="wizard-head">
+      <span class="wiz-logo"><span class="logo"><span class="i"><span class="dotless">ı</span></span>rratio</span></span>
+      <div class="wiz-progress">
+        <div class="wiz-step-label">Paso 3 de 3 · Tu meta</div>
+        <div class="wiz-dots">
+          <span class="wiz-dot done"></span>
+          <span class="wiz-dot done"></span>
+          <span class="wiz-dot on"></span>
+        </div>
+      </div>
+    </div>
+    <div class="wizard-body">
+      <div class="eyebrow">Un último paso</div>
+      <h1 class="page-h" style="font-size:28px;margin-bottom:6px">Fija tu <span class="it">meta</span> y activa las alertas.</h1>
+      <p class="page-lead" style="margin-bottom:28px">Melior usa estos datos para medir tu progreso y avisarte antes de la fecha de corte.</p>
+
+      <form id="form-paso2">
+        <div class="stack" style="gap:0">
+
+          <!-- Meta -->
+          <div class="form-sec">
+            <div class="form-sec-h">Meta de ahorro</div>
+            <div class="stack" style="gap:14px;margin-top:4px">
+              <div class="field">
+                <label>¿Qué quieres lograr?</label>
+                <div class="toggle-group">
+                  <button type="button" data-tg="meta" data-val="consumo" class="on">Reducir consumo (%)</button>
+                  <button type="button" data-tg="meta" data-val="ahorro">Ahorrar COP/mes</button>
+                  <button type="button" data-tg="meta" data-val="co2">Meta de CO₂</button>
+                </div>
+              </div>
+              <div class="field">
+                <label id="lbl-meta-val">% de reducción objetivo</label>
+                <input id="p2-meta-val" class="input" type="number" min="1" placeholder="20" style="max-width:160px">
+              </div>
+            </div>
+          </div>
+
+          <!-- Fecha de corte -->
+          <div class="form-sec">
+            <div class="form-sec-h">Fecha de corte de la factura</div>
+            <div class="form-sec-lead">Melior te avisará unos días antes para que registres tu consumo a tiempo.</div>
+            <div class="field" style="margin-top:4px">
+              <label>¿Qué día del mes llega tu factura?</label>
+              <div class="counter-row" style="margin-top:8px">
+                <button type="button" class="counter-btn" data-counter="dia-corte" data-dir="-1">−</button>
+                <span class="counter-val" id="cnt-dia-corte" style="min-width:56px">15</span>
+                <button type="button" class="counter-btn" data-counter="dia-corte" data-dir="1">+</button>
+                <span style="font-size:13px;color:var(--text-3);margin-left:6px">de cada mes</span>
+              </div>
+            </div>
+            <div class="corte-banner" style="margin-top:16px;max-width:100%" id="corte-preview">
+              <div class="corte-info">
+                <div class="corte-label">Próximo corte</div>
+                <div class="corte-date" id="corte-preview-date">15 de agosto</div>
+              </div>
+              <div class="corte-dias">
+                <div class="num" id="corte-preview-dias">8</div>
+                <div class="lbl">días</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alertas -->
+          <div class="form-sec">
+            <div class="form-sec-h">Recordatorios</div>
+            <div class="field" style="margin-top:4px">
+              <label>¿Quieres un aviso antes del corte?</label>
+              <div class="toggle-group" style="max-width:360px;margin-top:8px">
+                <button type="button" data-tg="alertas" data-val="si" class="on">Sí, 5 días antes</button>
+                <button type="button" data-tg="alertas" data-val="no">No por ahora</button>
+              </div>
+              <p style="font-size:12.5px;color:var(--text-3);margin-top:8px">El aviso aparece como una tarjeta en tu dashboard.</p>
+            </div>
+          </div>
+
+          <div class="row" style="padding-top:24px;border-top:1px solid var(--line);margin-top:8px">
+            <button type="submit" class="btn btn--loud" style="padding:13px 28px;font-size:15px">Ir a mi dashboard →</button>
+          </div>
+
+        </div>
+      </form>
+    </div><!-- /wizard-body -->
+  </div><!-- /screen-paso2 -->
+
+</div><!-- /zone-cover -->
+
+
+<!-- ====================================================================
+     ZONA APP · Dashboard con sidebar (se muestra tras el onboarding)
+     ==================================================================== -->
+<div id="zone-app" class="app hidden">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side" id="side">
+    <div class="brand">
+      <span class="logo"><span class="i"><span class="dotless">ı</span></span>rratio</span>
+      <div class="prod">Melior</div>
+    </div>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="grp">Tu energía</div>
+      <a data-view="inicio"><span class="ic">▚</span>Inicio</a>
+      <a data-view="diagnostico"><span class="ic">◇</span>Diagnóstico</a>
+      <a data-view="seguimiento"><span class="ic">≈</span>Seguimiento</a>
+      <a data-view="registro-mes"><span class="ic">◎</span>Registrar mes</a>
+      <a data-view="recomendaciones"><span class="ic">≣</span>Recomendaciones</a>
+      <a data-view="asesor-equipos"><span class="ic">⊞</span>Asesor de equipos <span class="preview-badge">Vista previa</span></a>
+      <div class="grp">Cuenta</div>
+      <a data-view="registro"><span class="ic">⊙</span>Mi perfil</a>
+    </nav>
+
+    <div class="foot">
+      <span class="avatar">CM</span>
+      <div class="who"><b>Carlos M.</b><span>Estrato 4 · Casa</span></div>
+      <a class="out" data-view="registro">Editar</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main" id="main-content">
+    <header class="topbar">
+      <button class="menu" aria-label="Abrir menú lateral">☰</button>
+      <div class="crumb" aria-live="polite" aria-label="Ubicación actual">
+        <span>Melior</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="crumb"><b>Inicio</b></span>
+      </div>
+      <div class="spacer"></div>
+      <span class="datos-il" title="Los datos mostrados son ilustrativos para fines de demostración">Datos ilustrativos</span>
+      <div class="userchip" aria-label="Usuario activo"><span class="op" aria-hidden="true"></span><span id="userchip-name">Carlos M.</span></div>
+    </header>
+
+    <!-- ================================================================
+         INICIO
+         ================================================================ -->
+    <div class="board hidden" id="view-inicio">
+      <div class="eyebrow" id="inicio-eyebrow">Panel · julio 2026</div>
+      <h1 class="page-h">El valor <span class="it">está aquí</span>.</h1>
+      <p class="page-lead">Tu diagnóstico energético actualizado. Cada número tiene evidencia detrás.</p>
+
+      <!-- KPIs -->
+      <div class="stats-3" style="margin-top:32px">
+        <div class="stat">
+          <div class="k">Consumo este mes</div>
+          <div class="v" id="stat-kwh-v">249 <span class="u">kWh</span></div>
+          <div class="delta" id="stat-kwh-d"><b>−20%</b> vs. línea base</div>
+        </div>
+        <div class="stat">
+          <div class="k">Ahorro acumulado</div>
+          <div class="v" id="stat-cop-v">$170.100</div>
+          <div class="delta">últimos 6 meses</div>
+        </div>
+        <div class="stat">
+          <div class="k">CO₂ evitado</div>
+          <div class="v" id="stat-co2-v">33 <span class="u">kg</span></div>
+          <div class="delta" id="stat-co2-d">≈ 1.6 árboles/año</div>
+        </div>
+      </div>
+
+      <!-- Próximo corte -->
+      <div class="sec" id="sec-corte" style="display:none">
+        <div class="sec-head">
+          <div><div class="sec-h">Próximo corte de factura</div></div>
+          <button class="btn btn--quiet" data-view="registro-mes">Registrar este mes</button>
+        </div>
+        <div class="corte-banner">
+          <div class="corte-info">
+            <div class="corte-label">Fecha de corte</div>
+            <div class="corte-date" id="corte-date">15 de agosto</div>
+          </div>
+          <div class="corte-dias">
+            <div class="num" id="corte-dias-num">8</div>
+            <div class="lbl">días</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progreso -->
+      <div class="sec">
+        <div class="sec-head">
+          <div>
+            <div class="sec-h">Progreso a la meta</div>
+            <p id="prog-label-i">Meta: reducir 20%</p>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><i id="prog-bar-i" style="width:0%"></i></div>
+          <div class="progress-meta">
+            <span>0%</span>
+            <span id="stat-prog-v" style="color:var(--accent-2);font-weight:600">—</span>
+            <span>Meta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próxima acción -->
+      <div class="sec">
+        <div class="sec-head">
+          <div><div class="sec-h">Próxima mejor acción</div></div>
+          <button class="btn btn--quiet" data-view="recomendaciones">Ver todas</button>
+        </div>
+        <article class="find" data-view="recomendaciones">
+          <div class="top">
+            <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true">
+              <circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/>
+              <circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/>
+              <path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/>
+              <circle cx="23" cy="17" r="3" fill="#5B4BFF"/>
+            </svg>
+            <div class="eyebrow">Acción de mayor impacto</div>
+          </div>
+          <h3 id="inicio-rec-title">Temperatura inteligente del AC: <span class="it">24 °C, no 18 °C</span>.</h3>
+          <p id="inicio-rec-body">Subir el termostato a 24 °C y encender el ventilador de techo puede reducir el consumo del AC entre 30 y 40 % sin sacrificar confort.</p>
+          <div class="ev" id="inicio-rec-ev">
+            <span><b>15–20</b> kWh/mes</span>
+            <span><b>$13.500–$18.000</b> /mes</span>
+            <span>inversión: <b>cero</b></span>
+          </div>
+          <div class="act">
+            <div class="rec"><span class="arw">→</span>Programar termostato a 24 °C hoy</div>
+            <span class="pill pill--sig"><span class="d"></span>Sin costo</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- CTA diagnóstico -->
+      <div class="sec">
+        <div class="card" style="max-width:580px">
+          <p style="color:var(--text-2);font-size:14.5px;margin-bottom:16px">Melior explica, no solo muestra. Pregúntale por qué subió tu factura, qué consume más o si vale la pena instalar solar.</p>
+          <button class="btn btn--loud" data-view="diagnostico">Abrir diagnóstico</button>
+        </div>
+      </div>
+    </div><!-- /view-inicio -->
+
+    <!-- ================================================================
+         DIAGNÓSTICO CONVERSACIONAL
+         ================================================================ -->
+    <div class="board hidden" id="view-diagnostico">
+      <div class="eyebrow">Diagnóstico conversacional</div>
+      <h1 class="page-h">Pregúntale a los datos que <span class="it">ya</span> tienes.</h1>
+      <p class="page-lead">No es un tablero que miras: es un diagnóstico que responde y recomienda con evidencia.</p>
+
+      <div class="thread" style="margin-top:34px" id="chat-thread">
+        <!-- Mensaje semilla -->
+        <div class="msg-user">¿Por qué me subió la factura de junio?</div>
+        <div class="msg-ai">
+          <div class="mk"><span class="logo"><span class="i"><span class="dotless">ı</span></span></span></div>
+          <div class="body">
+            <div class="who">Melior</div>
+            <p class="say">Crucé tu historial, el perfil de tus equipos y el contexto de temperatura de junio. El aumento es real, pero tiene explicación: <b>no es un error de factura</b>.</p>
+            <div class="trace">
+              <div class="th">Cómo llegué a este diagnóstico <span class="agents-run">objetos consultados</span></div>
+              <div class="step"><span class="dot"></span><div><div class="nm">Leí tu Hogar y tus Equipos <span class="obj-tag">Hogar · Equipos</span></div><div class="dsc">Perfil: baseline 310 kWh, AC + nevera + calentador. RegistroDeConsumo: 6 períodos.</div></div></div>
+              <div class="step sig"><span class="dot"></span><div><div class="nm">Crucé con tu ContextoClimático <span class="obj-tag">ContextoClimático</span></div><div class="dsc">Señal temperatura × AC: <b style="color:var(--accent-2)">+18 kWh</b> sobre la línea de tendencia. Fuerza: 3.2×.</div></div></div>
+              <div class="step"><span class="dot"></span><div><div class="nm">Comparé con hogares similares</div><div class="dsc">Patrón estacional coherente (Costa Caribe, n=847). Excluye error de medición.</div></div></div>
+            </div>
+            <div class="embed-find">
+              <div class="top">
+                <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true">
+                  <circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/>
+                  <circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/>
+                  <path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/>
+                  <circle cx="23" cy="17" r="3" fill="#5B4BFF"/>
+                </svg>
+                <div class="eyebrow">Hallazgo · alta confianza</div>
+              </div>
+              <h3>Temperatura + AC: consumo <span class="it">sobre</span> la referencia, en rango estacional.</h3>
+              <p>Tu AC trabajó más en junio. El aumento de $16.200 está dentro de lo esperable — no es una anomalía, es temporada.</p>
+              <div class="ev">
+                <span><b>+18 kWh</b> sobre tendencia</span>
+                <span>temperatura <b>+2.3°C</b> promedio</span>
+                <span>AC: <b>47%</b> del consumo</span>
+              </div>
+              <div class="linaje">
+                <span class="linaje-tag">Señal de variación estacional AC</span>
+                <span class="linaje-tag">v0.1</span>
+                <span class="linaje-tag linaje-estimado">estimado</span>
+                <span class="linaje-fuente">Fuente: IDEAM 1981–2010 · Metricas v0.1</span>
+              </div>
+            </div>
+            <div class="close">
+              <span class="rec">→ El mantenimiento del AC puede recuperar 12–18 kWh/mes.</span>
+              <button class="btn btn--quiet" data-view="recomendaciones">Ver recomendaciones</button>
+              <button class="btn btn--loud" id="btn-cta-mas">¿Qué más puedo hacer?</button>
+            </div>
+          </div>
+        </div>
+        <div class="msg-ai typing" id="chat-typing">
+          <div class="mk"><span class="logo"><span class="i"><span class="dotless">ı</span></span></span></div>
+          <div class="body">
+            <div class="who">Melior</div>
+            <div class="dot-pulse"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div><!-- /thread -->
+
+      <div class="composer">
+        <div class="chips">
+          <button class="chip-btn">¿Qué consume más en mi hogar?</button>
+          <button class="chip-btn">¿Cuánto consume el AC?</button>
+          <button class="chip-btn">¿Me conviene instalar solar?</button>
+          <button class="chip-btn">¿Cómo bajo mi factura este mes?</button>
+        </div>
+        <div class="chips chips--reporte">
+          <button class="chip-btn chip-rep">Ya apliqué la recomendación</button>
+          <button class="chip-btn chip-rep">No puedo, tengo una restricción</button>
+          <button class="chip-btn chip-rep">Lo hago solo de noche</button>
+          <button class="chip-btn chip-rep">Hice mantenimiento al AC</button>
+          <button class="chip-btn chip-rep">Tengo la etiqueta de un equipo</button>
+          <button class="chip-btn chip-rep">Quiero reclamar un cobro</button>
+        </div>
+        <div class="bar-in">
+          <label class="btn-chat-foto" title="Subir foto de etiqueta RETIQ" aria-label="Subir foto de etiqueta RETIQ">
+            📷<input type="file" id="chat-retiq-foto" accept="image/*" style="display:none" aria-hidden="true">
+          </label>
+          <input id="input-chat" placeholder="Pregunta sobre consumo o reporta: 'ya lo apliqué', '¿cuánto consume el AC?'…" autocomplete="off" aria-label="Consulta o reporta a Melior">
+          <button class="btn btn--loud" id="btn-consultar">Consultar</button>
+        </div>
+      </div>
+    </div><!-- /view-diagnostico -->
+
+    <!-- ================================================================
+         SEGUIMIENTO
+         ================================================================ -->
+    <div class="board hidden" id="view-seguimiento">
+      <div class="eyebrow">Seguimiento · historial</div>
+      <h1 class="page-h">Lo que has logrado <span class="it">hasta ahora</span>.</h1>
+      <p class="page-lead">Consumo vs. meta vs. línea base. Cada COP ahorrado tiene respaldo en el medidor.</p>
+
+      <div class="stats" style="margin-top:32px">
+        <div class="stat">
+          <div class="k">Consumo actual</div>
+          <div class="v" id="seg-kwh-v">249 <span class="u">kWh</span></div>
+          <div class="delta" id="seg-kwh-d"><span class="pos">−20%</span> vs. línea base</div>
+        </div>
+        <div class="stat">
+          <div class="k">Ahorro acumulado</div>
+          <div class="v" id="seg-cop-v">$170.100</div>
+          <div class="delta" id="seg-cop-d">acumulado 6 meses</div>
+        </div>
+        <div class="stat">
+          <div class="k">CO₂ evitado</div>
+          <div class="v" id="seg-co2-v">33 <span class="u">kg</span></div>
+          <div class="delta">factor UPME/XM 0.175 kgCO₂/kWh</div>
+        </div>
+        <div class="stat">
+          <div class="k">Progreso a meta</div>
+          <div class="v" id="seg-prog-v">98 <span class="u">%</span></div>
+          <div class="delta">reducción del 20%</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div><div class="sec-h">Progreso</div></div>
+          <p id="prog-label-s">Meta: reducir 20%</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><i id="prog-bar-s" style="width:0%"></i></div>
+          <div class="progress-meta">
+            <span>Inicio</span>
+            <span style="color:var(--accent-2);font-weight:600" id="seg-prog-v2"></span>
+            <span>Meta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div><div class="sec-h">Consumo mensual</div></div>
+          <p>Línea base (punteada) · meta (violeta) · real (blanco)</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-seguimiento" height="260" role="img" aria-label="Gráfica de consumo mensual: línea base, meta y consumo real"></canvas>
+        </div>
+      </div>
+
+      <div class="sec hidden" id="sec-equivalencias">
+        <div class="sec-head">
+          <div><div class="sec-h">Equivalencias del ahorro</div></div>
+        </div>
+        <div class="card" style="max-width:600px">
+          <div class="kv"><span class="kk">CO₂ evitado total</span><span class="vv hi" id="seg-co2-v2">33 kgCO₂</span></div>
+          <div class="kv"><span class="kk">Equivalente en árboles</span><span class="vv pos" id="eq-arboles">1.6 árboles/año</span></div>
+          <div class="kv"><span class="kk">Equivalente en kilómetros</span><span class="vv" id="eq-km">170 km no recorridos</span></div>
+          <div class="kv"><span class="kk">Supuesto</span><span class="vv" style="color:var(--text-3);font-size:12px" id="eq-nota">Factor UPME/XM 0.175 kgCO₂/kWh</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><div><div class="sec-h">Historial mensual</div></div></div>
+        <div class="tbl-wrap">
+          <table class="t">
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th class="r">kWh real</th>
+                <th class="r">kWh ahorrado</th>
+                <th class="r">COP ahorrado</th>
+                <th class="r">vs. base</th>
+                <th class="r">CO₂ evitado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-serie"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /view-seguimiento -->
+
+    <!-- ================================================================
+         REGISTRAR MES
+         ================================================================ -->
+    <div class="board hidden" id="view-registro-mes">
+      <div class="eyebrow">Seguimiento · registro mensual</div>
+      <h1 class="page-h">Ingresa tu <span class="it">factura del mes</span>.</h1>
+      <p class="page-lead">Actualiza tu consumo para ver la evolución real vs. la meta. Puedes escribir el dato o subir una foto.</p>
+
+      <form id="form-mes" style="margin-top:34px;max-width:520px">
+        <div class="stack" style="gap:20px">
+          <div class="field">
+            <label for="reg-mes-periodo">Período</label>
+            <select id="reg-mes-periodo" class="input">
+              <option value="Ene">Enero</option><option value="Feb">Febrero</option>
+              <option value="Mar">Marzo</option><option value="Abr">Abril</option>
+              <option value="May">Mayo</option><option value="Jun">Junio</option>
+              <option value="Jul" selected>Julio</option><option value="Ago">Agosto</option>
+              <option value="Sep">Septiembre</option><option value="Oct">Octubre</option>
+              <option value="Nov">Noviembre</option><option value="Dic">Diciembre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>¿Cómo ingresas el dato?</label>
+            <div class="toggle-group">
+              <button type="button" data-tg="modo-mes" data-val="kwh" class="on">kWh del medidor</button>
+              <button type="button" data-tg="modo-mes" data-val="cop">Valor factura (COP)</button>
+              <button type="button" data-tg="modo-mes" data-val="foto">Foto de la factura</button>
+            </div>
+          </div>
+          <div id="mes-manual-field" class="field">
+            <label for="reg-mes-kwh" id="lbl-mes-kwh">Consumo en kWh</label>
+            <input id="reg-mes-kwh" class="input" type="number" min="1" placeholder="240" style="max-width:200px">
+          </div>
+          <div id="mes-foto-area" class="hidden">
+            <div class="upload-area" id="upload-area">
+              <div class="upload-icon">↑</div>
+              <p class="upload-text">Arrastra una foto o haz clic para seleccionar</p>
+              <p class="upload-sub">JPG, PNG, PDF · Melior extrae historial de 6 meses y promedio de la factura</p>
+            </div>
+            <input type="file" id="reg-mes-foto" accept="image/*,.pdf" style="display:none">
+            <div id="ocr-preview" class="hidden" style="margin-top:20px">
+              <div class="sec-h" style="margin-bottom:8px;font-size:14px">Historial extraído de la factura — revisa y ajusta</div>
+              <div class="kv" style="margin-bottom:12px">
+                <span class="kk">Promedio del período</span>
+                <span class="vv hi" id="ocr-promedio">— kWh/mes</span>
+              </div>
+              <table class="hist-table">
+                <thead><tr><th>Período</th><th>kWh detectado</th></tr></thead>
+                <tbody id="ocr-hist-body"></tbody>
+              </table>
+              <div class="row" style="margin-top:16px">
+                <button type="button" class="btn btn--loud" id="btn-apply-ocr">Guardar historial y promedio</button>
+                <button type="button" class="btn btn--ghost" id="btn-cancel-ocr">Cancelar</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn btn--loud">Guardar mes</button>
+            <button type="button" class="btn btn--ghost" data-view="seguimiento">Ver seguimiento</button>
+          </div>
+        </div>
+      </form>
+    </div><!-- /view-registro-mes -->
+
+    <!-- ================================================================
+         RECOMENDACIONES
+         ================================================================ -->
+    <div class="board hidden" id="view-recomendaciones">
+      <div class="eyebrow">Recomendaciones · priorizadas por impacto</div>
+      <h1 class="page-h">Las acciones que <span class="it">más pesan</span>.</h1>
+      <p class="page-lead">Ordenadas por ahorro estimado. Los de transformación térmica son los de mayor consumo — y mayor potencial con la menor inversión.</p>
+
+      <div id="recs-dinamicas" style="margin-top:32px">
+        <!-- Renderizado por JS según pipeline result -->
+      </div>
+
+      <div class="finds" id="recs-estaticas" style="margin-top:32px">
+        <article class="find">
+          <div class="top">
+            <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/><circle cx="23" cy="17" r="3" fill="#5B4BFF"/></svg>
+            <div class="eyebrow">Aire acondicionado</div>
+          </div>
+          <h3>Temperatura inteligente: <span class="it">24 °C, no 18 °C</span>.</h3>
+          <p>Subir 1 °C el termostato reduce el consumo ~6%. A 24 °C con ventilador de techo, la sensación es de 21 °C — sin sacrificar confort.</p>
+          <div class="ev"><span><b>15–20</b> kWh/mes</span><span><b>$13.500–$18.000</b> /mes</span><span>inversión: <b>cero</b></span></div>
+          <div class="act"><div class="rec"><span class="arw">→</span>Programar termostato a 24 °C hoy</div><span class="pill pill--sig"><span class="d"></span>Sin costo</span></div>
+        </article>
+        <article class="find">
+          <div class="top">
+            <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/><circle cx="23" cy="17" r="3" fill="#5B4BFF"/></svg>
+            <div class="eyebrow">Calentador de agua</div>
+          </div>
+          <h3>Calentador solar de paso: <span class="it">retorno visible</span>.</h3>
+          <p>Un calentador solar térmico reemplaza el 70–80% del uso eléctrico del calentador — el segundo mayor consumo después del AC.</p>
+          <div class="ev"><span><b>20–25</b> kWh/mes</span><span><b>$18.000–$22.500</b> /mes</span><span>payback: <b>~2–3 años</b></span></div>
+          <div class="act"><div class="rec"><span class="arw">→</span>Cotizar calentador solar de paso</div><span class="pill pill--pos"><span class="d"></span>Alta rentabilidad</span></div>
+        </article>
+        <article class="find">
+          <div class="top">
+            <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/><circle cx="23" cy="17" r="3" fill="#5B4BFF"/></svg>
+            <div class="eyebrow">Aire acondicionado</div>
+          </div>
+          <h3>Mantenimiento preventivo: el filtro <span class="it">sí importa</span>.</h3>
+          <p>Un AC con filtros sucios consume hasta 15% más por ciclo. Limpiar el filtro tarda 1 hora y recupera energía real.</p>
+          <div class="ev"><span><b>12–18</b> kWh/mes</span><span><b>$10.800–$16.200</b> /mes</span><span>inversión: <b>baja</b></span></div>
+          <div class="act"><div class="rec"><span class="arw">→</span>Agendar mantenimiento con técnico certificado</div><span class="pill pill--sig"><span class="d"></span>Mayor impacto</span></div>
+        </article>
+        <article class="find">
+          <div class="top">
+            <svg class="venn" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/><circle cx="23" cy="17" r="3" fill="#5B4BFF"/></svg>
+            <div class="eyebrow">Nevera</div>
+          </div>
+          <h3>Nevera lejos del calor: el entorno <span class="it">también consume</span>.</h3>
+          <p>Una nevera junto al horno o bajo el sol directo trabaja un 10–15% más. Reubicarla o darle espacio de ventilación es suficiente.</p>
+          <div class="ev"><span><b>4–6</b> kWh/mes</span><span><b>$3.600–$5.400</b> /mes</span><span>inversión: <b>cero</b></span></div>
+          <div class="act"><div class="rec"><span class="arw">→</span>Dejar 10 cm de espacio alrededor de la nevera</div><span class="pill pill--pos"><span class="d"></span>Fácil</span></div>
+        </article>
+      </div>
+
+      <!-- Módulo solar (condicional) -->
+      <div id="sec-solar" class="hidden">
+        <div class="solar-card">
+          <div class="solar-header">
+            <svg width="48" height="36" viewBox="0 0 46 34" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="17" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><circle cx="29" cy="17" r="14" fill="none" stroke="#3A3F55" stroke-width="1.3"/><path d="M23 4.5a14 14 0 0 1 0 25 14 14 0 0 1 0-25Z" fill="#5B4BFF" fill-opacity="0.22"/><circle cx="23" cy="17" r="3" fill="#5B4BFF"/></svg>
+            <div>
+              <div class="eyebrow">Módulo solar · caso de negocio</div>
+              <div class="solar-h mt-8">Un sistema fotovoltaico se paga <span class="it">solo</span>.</div>
+              <p class="solar-lead">Calculado para tu consumo y perfil. La Ley 1715 reduce la inversión efectiva casi a la mitad.</p>
+            </div>
+          </div>
+          <div class="solar-grid">
+            <div class="panelbox">
+              <div class="label">El caso de negocio</div>
+              <div class="kv"><span class="kk">Consumo actual</span><span class="vv" id="solar-consumo">249 kWh/mes</span></div>
+              <div class="kv"><span class="kk">Tamaño sugerido</span><span class="vv hi" id="solar-kwp">3 kWp</span></div>
+              <div class="kv"><span class="kk">Inversión total</span><span class="vv" id="solar-inv">$14.400.000</span></div>
+              <div class="kv"><span class="kk">Con deducción Ley 1715 (50%)</span><span class="vv pos" id="solar-inv-ef">$7.200.000 efectivos</span></div>
+              <div class="kv"><span class="kk">Ahorro anual estimado</span><span class="vv" id="solar-ahorro">~$3.350.000</span></div>
+              <div class="kv"><span class="kk">Payback</span><span class="vv hi" id="solar-pb">~2.2 años</span></div>
+            </div>
+            <div class="panelbox">
+              <div class="label">Marco legal vigente</div>
+              <div class="kv"><span class="kk">Ley 1715 de 2014</span><span class="vv" style="font-size:12px;color:var(--text-3)">Deducción 50% renta · IVA excluido</span></div>
+              <div class="kv"><span class="kk">Decreto 829 de 2020</span><span class="vv" style="font-size:12px;color:var(--text-3)">Depreciación acelerada 5 años</span></div>
+              <div class="kv"><span class="kk">CREG 174/2021</span><span class="vv" style="font-size:12px;color:var(--text-3)">Autogeneración · net-metering</span></div>
+              <div style="margin-top:20px"><p class="explain" style="font-size:12.5px">Supuestos en <code style="color:var(--accent-2);font-size:12px">config.js</code> — editables por operador.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="card" style="background:var(--bg);border-color:var(--line-soft);max-width:600px">
+          <p class="label" style="margin-bottom:8px">Supuestos de las estimaciones</p>
+          <p class="explain" style="font-size:13px">Los ahorros en kWh son estimaciones basadas en consumo típico reportado (UPME/PROURE). Los valores en COP usan la tarifa parametrizada para el estrato declarado. Nada está garantizado — son rangos orientativos para priorizar acciones.</p>
+        </div>
+      </div>
+    </div><!-- /view-recomendaciones -->
+
+    <!-- ================================================================
+         ASESOR DE EQUIPOS
+         ================================================================ -->
+    <div class="board hidden" id="view-asesor-equipos">
+      <div class="eyebrow">Asesor de equipos <span class="preview-badge">Vista previa</span></div>
+      <h1 class="page-h">Tus equipos, <span class="it">con evidencia</span>.</h1>
+      <p class="page-lead">Captura la etiqueta RETIQ de cada equipo para pasar de estimaciones genéricas a cifras reales de consumo y costo — la base del nivel N1.</p>
+
+      <div class="equipos-grid" id="equipos-list" style="margin-top:32px">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <div class="sec" style="margin-top:48px">
+        <div class="sec-head">
+          <div><div class="sec-h">Hoja de ruta · qué sigue</div></div>
+          <p>Capacidades en desarrollo para operadores y hogares</p>
+        </div>
+        <div class="roadmap-cards">
+          <div class="roadmap-card">
+            <div class="roadmap-status preview-active">Vista previa</div>
+            <div class="roadmap-title">Asesor de equipos</div>
+            <div class="roadmap-desc">Captura RETIQ, historial de mantenimientos y alertas de envejecimiento por equipo — la base para diagnósticos N1 en el chat.</div>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-status">Así funcionará</div>
+            <div class="roadmap-title">Lectura de medidor inteligente</div>
+            <div class="roadmap-desc">Conecta tu medidor AMI para consumo en tiempo real sin digitación manual — elimina la incertidumbre de la estimación.</div>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-status">Así funcionará</div>
+            <div class="roadmap-title">Alertas de consumo</div>
+            <div class="roadmap-desc">Notificaciones cuando superas la meta o cuando una recomendación aplicada lleva más de un período sin verificarse.</div>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-status">Así funcionará</div>
+            <div class="roadmap-title">Tarifa de tu operador</div>
+            <div class="roadmap-desc">Conecta directamente con tu operador de red para obtener la tarifa exacta de tu período, no el promedio por estrato.</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /view-asesor-equipos -->
+
+    <!-- ================================================================
+         MI PERFIL (resumen, con botón de reinicio)
+         ================================================================ -->
+    <div class="board hidden" id="view-registro">
+      <div class="eyebrow">Mi perfil</div>
+      <h1 class="page-h">Tu <span class="it">configuración actual</span>.</h1>
+      <p class="page-lead">Para actualizar el diagnóstico con nuevos datos del hogar, reinicia el flujo completo.</p>
+
+      <div class="perfil-grid" style="margin-top:32px">
+        <div class="perfil-cell"><div class="pk">Nombre</div><div class="pv" id="prf-nombre">Carlos M.</div></div>
+        <div class="perfil-cell"><div class="pk">Vivienda</div><div class="pv" id="prf-vivienda">Casa · Propia</div></div>
+        <div class="perfil-cell"><div class="pk">Estrato</div><div class="pv" id="prf-estrato">4</div></div>
+        <div class="perfil-cell"><div class="pk">Personas</div><div class="pv" id="prf-personas">3</div></div>
+        <div class="perfil-cell"><div class="pk">Baseline</div><div class="pv" id="prf-baseline">310 kWh/mes</div></div>
+        <div class="perfil-cell"><div class="pk">Meta</div><div class="pv" id="prf-meta">Reducir 20%</div></div>
+        <div class="perfil-cell"><div class="pk">Ventilación</div><div class="pv" id="prf-vent">AC · 5 h/día</div></div>
+        <div class="perfil-cell"><div class="pk">Fecha de corte</div><div class="pv" id="prf-corte">Día 15 de cada mes</div></div>
+      </div>
+
+      <div class="row" style="margin-top:28px">
+        <button id="btn-reset" class="btn btn--quiet">Reiniciar diagnóstico</button>
+        <p style="font-size:13px;color:var(--text-3)">Esto borrará el historial y volverá al inicio del flujo.</p>
+      </div>
+    </div><!-- /view-registro -->
+
+  </div><!-- /main -->
+</div><!-- /zone-app -->
+
+<!-- Sello persistente -->
+<div class="sello">Datos ilustrativos</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="ontologia/metricas.js"></script>
+<script src="ontologia/entidades.js"></script>
+<script src="ontologia/store.js"></script>
+<script src="ontologia/contratos.js"></script>
+<script src="chat/intents-consulta.js"></script>
+<script src="chat/intents-reporte.js"></script>
+<script src="config.js"></script>
+<script src="pipeline.js"></script>
+<script src="app.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btn-cta-mas')?.addEventListener('click', () => {
+      const input = document.getElementById('input-chat');
+      if (input) { input.value = '¿Cómo bajo mi factura este mes?'; input.focus(); }
+    });
+  });
+</script>
+</body>
+</html>
